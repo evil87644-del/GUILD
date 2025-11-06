@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>💀 گیلد ZZZ — اعضا</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --neon1: #7c4dff;
+  --neon2: #00e5ff;
+  --panel: rgba(12,10,20,0.85);
+  --card-w: 260px;
+  --accent-text: #eafcff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);font-family:"Vazirmatn",sans-serif;color:var(--accent-text);-webkit-font-smoothing:antialiased}
+#particles-js{position:fixed;inset:0;z-index:0}
+
+/* container */
+.container{position:relative;z-index:2;max-width:1100px;margin:36px auto;padding:18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.title{
+  font-family: "Orbitron", sans-serif;
+  font-size:26px;
+  color:var(--neon2);
+  text-shadow:0 0 18px var(--neon2), 0 0 28px var(--neon1);
+  font-weight:700;
+}
+.subtitle{color:rgba(234,252,255,0.75);opacity:.9;font-size:13px}
+
+/* grid */
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+/* card */
+.card{
+  position:relative;
+  width:var(--card-w);
+  min-height:120px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+  cursor:default;
+  transition: transform .28s ease, box-shadow .28s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+  overflow:visible;
+}
+
+/* fixed neon outline (not rotating) */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  z-index:-1;
+  border-radius:18px;
+  background: conic-gradient(from 120deg, #7c4dff, #00e5ff, #ff4db2, #ffd166, #7c4dff);
+  filter: blur(18px) saturate(1.2);
+  opacity:0.75;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box; /* create thin border effect */
+  mask-composite: exclude;
+  padding:4px;
+}
+
+/* inner content */
+.card .name{font-weight:800;font-size:18px;margin-bottom:6px;color:#fff}
+.card .role{font-weight:700;color:rgba(200,230,255,0.95);margin-bottom:8px}
+.card .handle{font-size:13px;color:rgba(255,255,255,0.72);word-break:break-all;margin-bottom:10px}
+
+/* small button */
+.kart-btn{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  color:#000;
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:800;
+  border:none;
+  cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+  box-shadow:0 8px 20px rgba(0,229,255,0.06);
+}
+.kart-btn:active{transform:translateY(1px)}
+.kart-btn:hover{transform:scale(1.04)}
+
+/* expanded small inline card (appears under the clicked card) */
+.inline-card {
+  margin-top:12px;
+  background: linear-gradient(180deg, rgba(18,16,28,0.98), rgba(12,11,20,0.98));
+  border-radius:10px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  transform-origin: top center;
+  transform: perspective(800px) rotateX(10deg) scale(.96);
+  opacity:0;
+  transition: transform .26s cubic-bezier(.2,.9,.3,1), opacity .26s;
+}
+.inline-card.show{transform: perspective(800px) rotateX(0deg) scale(1); opacity:1}
+
+/* inside inline card */
+.inline-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.gun-icon{width:84px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.info{flex:1;text-align:center}
+.info .i-name{font-weight:900;font-size:16px}
+.info .i-role{color:rgba(255,255,255,0.75);margin-top:6px}
+.info .i-handle{font-size:13px;color:rgba(255,255,255,0.68);margin-top:6px}
+
+/* pv button inside card */
+.pv-inline{
+  display:inline-block;
+  margin-top:10px;
+  background:linear-gradient(90deg,#00e5ff,#7c4dff);
+  color:#000;padding:8px 12px;border-radius:10px;font-weight:900;border:none;cursor:pointer;
+}
+
+/* responsive */
+@media (max-width:880px){
+  :root{--card-w:92%}
+  .grid{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- particles background -->
+<div id="particles-js"></div>
+
+<div class="container" role="main">
+  <div class="header">
+    <div>
+      <div class="title">💀 گیلد ZZZ</div>
+      <div class="subtitle">اعضای رسمی گیلد — کلیک کن کارت مخصوص باز بشه</div>
+    </div>
+    <div style="text-align:left;font-weight:700;color:rgba(234,252,255,0.7)">طراحی: اویل</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- particles.js -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+/* ---------- Members data (from your list) ----------
+   Each member can include a `gunImg` URL. For now we use a stylized UMP SVG data-URL (icon).
+   If later you want to use a different image, replace gunImg with any image URL.
+*/
+const members = [
+  { handle: '@id_mmd_sp', name: 'ممد اس پی', role: 'لیدر گیلد' },
+  { handle: '@Offline_MEYBOD', name: 'میبود', role: 'افیسر گیلد' },
+  { handle: '@id_yasin_fs_2', name: 'یاسین', role: 'تستر گیلد' },
+
+  { handle: '@pv_AMIRnz', name: 'اویل', role: 'عضو' },
+  { handle: '@HAD133g', name: 'هادی', role: 'عضو' },
+  { handle: '@PV_csshop1', name: 'علی سی اس', role: 'عضو' },
+  { handle: '@ALI_M4K', name: 'علی m4k', role: 'عضو' },
+  { handle: '@ARYA_1945', name: 'آریا', role: 'عضو' },
+  { handle: '@id_ump_sp2', name: 'یو ام پی', role: 'عضو' },
+  { handle: '@PV_NEON', name: 'نعون', role: 'عضو' },
+  { handle: '@MMD_OFF_GEM2', name: 'ممد شاپ', role: 'عضو' },
+  { handle: '@id_hafez_sp', name: 'حافظ', role: 'عضو' },
+  { handle: '@KingQ07', name: 'قاسم', role: 'عضو' },
+  { handle: '@PV_FONEX', name: 'فونیکس', role: 'عضو' },
+  { handle: '@FF_MATIN_13', name: 'متین', role: 'عضو' }
+];
+
+// stylized UMP SVG as data URL (icon-like) — safe, small, looks like gun silhouette
+const UMP_ICON_SVG = encodeURIComponent(`
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'>
+  <rect width='64' height='32' rx='4' fill='none'/>
+  <g fill='none' stroke='%23000' stroke-width='1'>
+    <path d='M2 22 L18 18 L28 18 L36 14 L58 14' stroke-opacity='0.15'/>
+  </g>
+  <g fill='%23ffffff' opacity='0.98'>
+    <rect x='6' y='12' width='22' height='6' rx='1' fill='%2388f'/>
+    <rect x='28' y='11' width='18' height='4' rx='1' fill='%2300e5ff'/>
+  </g>
+</svg>`);
+
+// helper: build member card DOM
+const grid = document.getElementById('grid');
+
+members.forEach((m, idx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="name">${escapeHtml(m.name)}</div>
+    <div class="role">${escapeHtml(m.role)}</div>
+    <div class="handle">${escapeHtml(m.handle)}</div>
+    <button class="kart-btn" data-index="${idx}">کارت مخصوص</button>
+    <div class="inline-card" id="inline-${idx}" aria-hidden="true">
+      <div class="inline-row">
+        <div class="gun-icon"><img src="data:image/svg+xml;utf8,${UMP_ICON_SVG}" alt="UMP" style="max-width:84px;max-height:56px;display:block"></div>
+        <div class="info">
+          <div class="i-name">${escapeHtml(m.name)}</div>
+          <div class="i-role">${escapeHtml(m.role)}</div>
+          <div class="i-handle">${escapeHtml(m.handle)}</div>
+          <div style="margin-top:8px"><button class="pv-inline" data-handle="${escapeHtml(m.handle)}">رفتن به پیوی</button></div>
+        </div>
+      </div>
+    </div>
+  `;
+  // click handlers:
+  card.querySelector('.kart-btn').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    toggleInlineCard(idx);
+  });
+  // pv button inside inline card
+  card.querySelector('.pv-inline').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const h = e.currentTarget.dataset.handle.replace(/^@+/,'');
+    if(!h) return;
+    // open eitaa profile — you can change behavior if needed
+    window.open('https://eitaa.com/' + encodeURIComponent(h), '_blank');
+  });
+
+  grid.appendChild(card);
+});
+
+// manage showing only one inline card at a time
+let openIndex = null;
+function toggleInlineCard(index){
+  // close current
+  if(openIndex !== null){
+    const prev = document.getElementById('inline-' + openIndex);
+    if(prev) prev.classList.remove('show');
+    if(openIndex === index){ openIndex = null; return; }
+  }
+  const el = document.getElementById('inline-' + index);
+  if(el){
+    el.classList.add('show');
+    openIndex = index;
+    // scroll into view on small screens
+    setTimeout(()=> {
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 160);
+  }
+}
+
+// click outside to close any open inline card
+document.addEventListener('click', (e)=>{
+  if(openIndex !== null){
+    const el = document.getElementById('inline-' + openIndex);
+    // if click inside the inline card or its button, ignore
+    if(el && (el.contains(e.target) || e.target.classList.contains('kart-btn'))) return;
+    if(el) el.classList.remove('show');
+    openIndex = null;
+  }
+});
+
+// escape
+function escapeHtml(s=''){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+/* ---------- particles background ---------- */
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 70, density: { enable: true, value_area: 800 } },
+    color: { value: ["#7c4dff","#00e5ff","#ff4db2","#ffd166"] },
+    shape: { type: "circle" },
+    opacity: { value: 0.75, random: true },
+    size: { value: 3, random: true },
+    line_linked: { enable: true, distance: 140, color: "#00e5ff", opacity: 0.08, width: 1 },
+    move: { enable: true, speed: 2.2, out_mode: "out" }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } },
+    modes: { repulse: { distance: 100 }, push: { particles_nb: 4 } }
+  },
+  retina_detect: true
+});
+</script>
+</body>
+</html>
